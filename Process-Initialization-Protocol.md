@@ -4,7 +4,7 @@ This describes the protocol used by a distributed PlusCal algorithm compiled by 
 
 ### The Protocol
 
-![initialization_protocol](https://user-images.githubusercontent.com/613784/36002643-c105145e-0cdf-11e8-8502-3830769c5864.png)
+![initialization_protocol](https://user-images.githubusercontent.com/613784/36078330-7a1e2944-0f29-11e8-8bff-86ac5960e1fd.png)
 
 #### DIAL
 
