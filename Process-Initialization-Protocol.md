@@ -26,4 +26,4 @@ When the coordinator received `CONNECTED` messages from every other process, it 
 
 * Communication will probably happen over Go RPC, which runs on top of TCP.
 * Failures are not handled
-* Determining which process is coordinator can be done by the PGo compiler and hardcoded into the generated Go source, in the initial version of this feature.
+* In the initial implementation of this protocol, determining which process is coordinator can be done by the PGo compiler and hardcoded into the generated Go source.
