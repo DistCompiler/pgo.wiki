@@ -4,7 +4,7 @@ This describes the protocol used by a distributed PlusCal algorithm compiled by 
 
 ### The Protocol
 
-![initialization_protocol](https://user-images.githubusercontent.com/613784/36078330-7a1e2944-0f29-11e8-8bff-86ac5960e1fd.png)
+![initialization_protocol](https://user-images.githubusercontent.com/613784/36175588-dbc7a07a-10c4-11e8-8cc0-c50b1eee3266.png)
 
 #### DIAL
 
@@ -22,8 +22,13 @@ When a process receives the list of other processes in the system, it establishe
 
 When the coordinator received `CONNECTED` messages from every other process, it is then responsible for starting the actual execution of the algorithms specified in PlusCal. The coordinator sends a `START` message to every process, indicating that it can now start algorithm execution.
 
+### Outcomes and Assumptions
+
+* By the end of the protocol outlined above, all processes will be connected to each other forming a fully connected mesh topology.
+* Failures are not handled
+* Processes do not disconnect
+
 ### Implementation Considerations
 
 * Communication will probably happen over Go RPC, which runs on top of TCP.
-* Failures are not handled
 * In the initial implementation of this protocol, determining which process is coordinator can be done by the PGo compiler and hardcoded into the generated Go source.
