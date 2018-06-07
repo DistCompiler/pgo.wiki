@@ -2,6 +2,11 @@
 
 This describes the protocol used by a distributed PlusCal algorithm compiled by PGo. Before processes can start executing their algorithms, they need to agree whether global state has been properly initialized and to establish connections with one another. In this protocol, a process is arbitrarily chosen to play the role of **coordinator** and the other processes get information about node locations from it.
 
+This protocol is currently used at least twice in an application compiled by PGo:
+
+* before each process starts their algorithm defined in the PlusCal spec
+* upon termination, to make sure processes holding on to global state will not terminate before other processes (that might depend on it) also terminate.
+
 ### The Protocol
 
 ![initialization_protocol](https://user-images.githubusercontent.com/613784/36175588-dbc7a07a-10c4-11e8-8cc0-c50b1eee3266.png)
