@@ -30,5 +30,5 @@ When the coordinator received `CONNECTED` messages from every other process, it 
 
 ### Implementation Considerations
 
-* Communication will probably happen over Go RPC, which runs on top of TCP.
-* In the initial implementation of this protocol, determining which process is coordinator can be done by the PGo compiler and hardcoded into the generated Go source.
+* Communication happens over Go RPC, which runs on top of TCP.
+* The choice of the coordinator process is currently arbitrary and set to the first element in the list of `peers` declared in the configuration file.
