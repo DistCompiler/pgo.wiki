@@ -61,3 +61,39 @@ process (BackupCoordinator \in BACKUPS) == instance Coordinator(backupConnection
 ```
 
 In the definition above, the `connection` variable is global in PlusCal. However, when PGo compiles an specification like the one above, _only source code for archetypes is generated_. Archetype parameters represent implementation-specific details that need to be filled in by the developer (oftentimes, the PGo runtime will provide most of the logic required in these implementation-specific components).
+
+#### Mapping Macros
+
+Mapping macros allow developers to isolate model-checking behavior from archetypes. They are simple wrappers for non-determinism and abstractions.
+
+Suppose we want to model a network that is both lossy and reordering (emulating UDP semantics on an actual system). MPCal enables the specification developer to write this behavior as a mapping macro:
+
+```tla
+mapping macro LossyReorderingNetwork {
+    read {
+        with (msg \in $variable) {
+            $variable := $variable \ msg;
+            yield $msg;
+        }
+    }
+
+    write {
+        either { yield $variable } or { yield Append($variable, $value) };
+    }
+}
+```
+
+The mapping macro above introduces a number of concepts that describe mapping macros:
+
+* Every mapping macro has a unique identifier: in the previous example, the mapping macro is called `LossyReorderingNetwork`;
+* Mapping macros must define two operations: `read` and `write`, which define what happens when the mapped variable is read and written to, respectively.
+* Mapping macros have access to special variables in their definitions: `$variable` is the _name_ of the variable being mapped; `$value` is the value being assigned to the mapped variable.
+* `yield expression` indicates that when the mapped variable is read (written to), `expression` should be read (written to) instead.
+
+Mapping macros are supposed to be slim wrappers and as such are supposed to operate under several limitations:
+
+* Mapping macros cannot reference any variable by name; no variables are in scope.
+* `$variable` refers to the _name_ of the variable being mapped and is available on both read and write mappings; `$value` is the value being written to the mapped variable and therefore is only available in the write mapping.
+* No labels are allowed; all statements in a mapping macro happen in the same label of the mapped statement (variable read or write).
+* Mapping macros cannot create variables whose scope outlives the mapping macro. Locally scoped variables can be created using PlusCal's `with` construct.
+* As a corollary of the above, **only assignments to `$variable` are permitted, and only on read mappings**. Write mappings cannot write to `$variable` because they are used precisely when an assignment is being made, and PlusCal does not allow writing to the same variable twice in the same step (label). 
