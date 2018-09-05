@@ -96,4 +96,33 @@ Mapping macros are supposed to be slim wrappers and as such are supposed to oper
 * `$variable` refers to the _name_ of the variable being mapped and is available on both read and write mappings; `$value` is the value being written to the mapped variable and therefore is only available in the write mapping.
 * No labels are allowed; all statements in a mapping macro happen in the same label of the mapped statement (variable read or write).
 * Mapping macros cannot create variables whose scope outlives the mapping macro. Locally scoped variables can be created using PlusCal's `with` construct.
-* As a corollary of the above, **only assignments to `$variable` are permitted, and only on read mappings**. Write mappings cannot write to `$variable` because they are used precisely when an assignment is being made, and PlusCal does not allow writing to the same variable twice in the same step (label). 
+* As a corollary of the above, **only assignments to `$variable` are permitted, and only on read mappings**. Write mappings cannot write to `$variable` because they are used precisely when an assignment is being made, and PlusCal does not allow writing to the same variable twice in the same step (label).
+
+Once defined, mapping macros can be used during _instantiation_, mapping variables passed to archetypes:
+
+```tla
+process MainCoordinator == instance Coordinator(connection)
+    mapping connection via LossyReorderingNetwork;
+```
+
+#### References
+
+References is an extension to parameter passing in PlusCal that makes mutation intent explicit. In particular, they are used when an archetype modifies one of its arguments and also allowing _procedures_ to modify its parameters (not possible in PlusCal).
+
+Assignments to non-local variables in archetypes and procedures can only happen if the argument is passed as a reference:
+
+```tla
+procedure inc(ref counter) {
+    i: counter := counter + 1;
+       return;
+}
+
+archetype Counter(ref counter) {
+    call inc(ref counter);
+}
+
+variable n = 0;
+process CounterProcess == instance Counter(ref n);
+```
+
+In the example above, the keyword `ref` is used to indicate that `n` is passed as a reference to the archetype definition, which is then able to pass it as a reference to the `inc` procedure, which modifies the parameter, in a way that is visible after the procedure returns.
