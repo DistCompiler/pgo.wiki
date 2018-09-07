@@ -66,7 +66,7 @@ In the definition above, the `connection` variable is global in PlusCal. However
 
 Mapping macros allow developers to isolate model-checking behavior from archetypes. They are simple wrappers for non-determinism and abstractions.
 
-Suppose we want to model a network that is both lossy and reordering (emulating UDP semantics on an actual system). MPCal enables the specification developer to write this behavior as a mapping macro:
+Suppose we want to model a network that is both lossy and reordering (emulating UDP semantics in concrete environments). MPCal enables the specification developer to write this behavior as a mapping macro:
 
 ```tla
 mapping macro LossyReorderingNetwork {
