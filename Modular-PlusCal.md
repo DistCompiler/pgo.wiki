@@ -90,7 +90,7 @@ The mapping macro above introduces a number of related concepts:
 * Mapping macros have access to special variables in their definitions: `$variable` is the _name_ of the variable being mapped; `$value` is the value being assigned to the mapped variable.
 * `yield expression` indicates that when the mapped variable is read (written to), `expression` should be read (written to) instead.
 
-Mapping macros are supposed to be slim wrappers and as such are supposed to operate under several limitations:
+Mapping macros are supposed to be thin wrappers and, as such, operate under several restrictions:
 
 * Mapping macros cannot reference any variable by name; no variables are in scope.
 * `$variable` refers to the _name_ of the variable being mapped and is available on both read and write mappings; `$value` is the value being written to the mapped variable and therefore is only available in the write mapping.
