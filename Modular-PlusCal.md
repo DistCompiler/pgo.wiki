@@ -83,7 +83,7 @@ mapping macro LossyReorderingNetwork {
 }
 ```
 
-The mapping macro above introduces a number of concepts that describe mapping macros:
+The mapping macro above introduces a number of related concepts:
 
 * Every mapping macro has a unique identifier: in the previous example, the mapping macro is called `LossyReorderingNetwork`;
 * Mapping macros must define two operations: `read` and `write`, which define what happens when the mapped variable is read and written to, respectively.
