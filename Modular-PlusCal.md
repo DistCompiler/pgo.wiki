@@ -31,8 +31,8 @@ Archetypes describe the behavior of the processes being specified. They are decl
 ```tla
 archetype Coordinator(connection)
 variables local = 10, success = FALSE; {
-    l1: expression1;
-    l2: expression2;
+    l1: statement1;
+    l2: statement2;
 }
 ```
 
