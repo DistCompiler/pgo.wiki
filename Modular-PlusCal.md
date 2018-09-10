@@ -125,7 +125,7 @@ variable n = 0;
 process CounterProcess == instance Counter(ref n);
 ```
 
-In the example above, the keyword `ref` is used to indicate that `n` is passed as a reference to the archetype definition, which is then able to pass it as a reference to the `inc` procedure, which modifies the parameter, in a way that is visible after the procedure returns.
+In the example above, the keyword `ref` is used to indicate that `n` is passed as a reference to the archetype definition, which is then able to pass it as a reference to the `inc` procedure, which modifies the parameter in a way that is visible after the procedure returns.
 
 #### Interleaving
 
@@ -138,4 +138,4 @@ process (MainCoordinator \in COORDINATORS) == instance Coordinator(connection)
 
 The semantics of the process instantiation above is that, on each step of `Coordinator`, the algorithm may non-deterministically perform the `goto l1` statement passed to `interleaving`. In other words, the `interleaving` constructs allow the modeling of fail-stop scenarios (where `l1` is the first label in `Coordinator`), where processes may be restarted at arbitrary points in time.
 
-The only type of statement supported on interleavings is PlusCal's `goto` commands.
+The only type of statement supported on interleavings is PlusCal's `goto`.
