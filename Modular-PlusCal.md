@@ -88,7 +88,7 @@ The mapping macro above introduces a number of related concepts:
 * Every mapping macro has a unique identifier: in the previous example, the mapping macro is called `LossyReorderingNetwork`;
 * Mapping macros must define two operations: `read` and `write`, which define what happens when the mapped variable is read and written to, respectively.
 * Mapping macros have access to special variables in their definitions: `$variable` is the _name_ of the variable being mapped; `$value` is the value being assigned to the mapped variable.
-* `yield expression` indicates that when the mapped variable is read (written to), `expression` should be read (written to) instead.
+* `yield expression` indicates that when the mapped variable is read (written to), `expression` should be read (written) instead.
 
 Mapping macros are supposed to be thin wrappers and, as such, operate under several restrictions:
 
