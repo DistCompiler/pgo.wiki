@@ -1,3 +1,5 @@
+# Abstract:
+
 Distributed systems are difficult to design and implement
 correctly. There is a growing interest in specification (spec)
 languages  for  distributed  systems,  which  can  be  checked
@@ -9,11 +11,13 @@ Towards this end, we are building PGo. The goal of PGo is to
 reduce developer burden by providing a mechanical transla-
 tion between an abstract spec and a concrete implementation.
 
-Extended abstract: https://github.com/UBC-NSS/pgo/papers/SPLASHAbstract.pdf
+# Extended abstract:
+https://github.com/UBC-NSS/pgo/blob/SPLASH/papers/SPLASHAbstract.pdf
 
-Implementation: https://github.com/UBC-NSS/pgo/
+# Implementation:
+https://github.com/UBC-NSS/pgo/
 
-People:
+# People:
 * Matthew Do: https://www.linkedin.com/in/minhndo/
 * Renato Costa: https://github.com/rmascarenhas
 * Finn Hackett: TBD
