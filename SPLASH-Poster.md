@@ -10,7 +10,9 @@ reduce developer burden by providing a mechanical transla-
 tion between an abstract spec and a concrete implementation.
 
 Extended abstract: https://github.com/UBC-NSS/pgo/splash/abstract.pdf
+
 Implementation: https://github.com/UBC-NSS/pgo/
+
 People:
 * Matthew Do: https://www.linkedin.com/in/minhndo/
 * Renato Costa: https://github.com/rmascarenhas
