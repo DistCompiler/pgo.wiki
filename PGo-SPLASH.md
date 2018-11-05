@@ -9,7 +9,7 @@ Towards this end, we are building PGo. The goal of PGo is to
 reduce developer burden by providing a mechanical transla-
 tion between an abstract spec and a concrete implementation.
 
-Extended abstract: https://github.com/UBC-NSS/pgo/splash/abstract.pdf
+Extended abstract: https://github.com/UBC-NSS/pgo/papers/SPLASHAbstract.pdf
 
 Implementation: https://github.com/UBC-NSS/pgo/
 
