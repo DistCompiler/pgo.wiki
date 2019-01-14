@@ -73,7 +73,7 @@ mapping macro LossyReorderingNetwork {
     read {
         with (msg \in $variable) {
             $variable := $variable \ msg;
-            yield $msg;
+            yield msg;
         }
     }
 
