@@ -38,7 +38,7 @@ variables local = 10, success = FALSE; {
 
 Archetypes look a lot like PlusCal processes (syntactically speaking). However, they differ in key aspects:
 
-* Archetypes have more strict scope: they can only access local variables or arguments passed in to them;
+* Archetypes have more strict scope: they can only access local variables, TLA+ constants, and arguments passed in to them. Access to global variables is not possible;
 * As a consequence, any macros called within an archetype also do not have access to global variables;
 * TLA+ operators called within an archetype must both: access no global variables; and be _pure_.
 * Assignments are restricted: only local variables or arguments passed as _references_ can be assigned to (see References section for more details).
