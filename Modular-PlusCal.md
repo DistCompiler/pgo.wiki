@@ -1,6 +1,6 @@
 ### Abstract
 
-This page includes the current state of our Modular PlusCal specification. Modular PlusCal allows the specification writer to more clearly separate abstract and implementation-dependent details, allowing the PGo compiler to generate source code that is easy to change and enables the evolution of specification and implementation to happen at the same time.
+This page describes the current state of our Modular PlusCal specification. Modular PlusCal allows the specification writer to more clearly separate abstract and implementation-dependent details, allowing the PGo compiler to generate source code that is easy to change and enables the evolution of specification and implementation to happen at the same time.
 
 This was originally discussed in [#75](https://github.com/UBC-NSS/pgo/issues/75).
 
@@ -8,9 +8,10 @@ This document describes language syntax and limitations associated with each fea
 
 ### Syntax
 
-Modular PlusCal (MPCal) is comprised of four main features: _archetypes_, _mapping macros_, _references_ and _interleavings_. MPCal algorithms are declared in `.tla` files as comments as below:
+Modular PlusCal (MPCal) is comprised of three features: _archetypes_, _mapping macros_, and _references_. MPCal algorithms are declared in `.tla` files as comments as below:
 
 ```tla
+---- MODULE DistributedProtocol ----
 EXTENDS Integers, Sequeneces, TLC
 
 CONSTANTS A, B, C
@@ -20,6 +21,7 @@ CONSTANTS A, B, C
 \* Modular PlusCal specification
 }
 ************************)
+====================================
 ```
 
 MPCal is compiled by PGo to vanilla PlusCal, which is turn translated to TLA+ by the [TLA+ toolbox](https://lamport.azurewebsites.net/tla/toolbox.html). Temporal properties and invariants can then be written as usual.
@@ -30,7 +32,8 @@ Archetypes describe the behavior of the processes being specified. They are decl
 
 ```tla
 archetype Coordinator(connection)
-variables local = 10, success = FALSE; {
+variables local = 10, success = FALSE;
+{
     l1: statement1;
     l2: statement2;
 }
@@ -126,16 +129,3 @@ process CounterProcess == instance Counter(ref n);
 ```
 
 In the example above, the keyword `ref` is used to indicate that `n` is passed as a reference to the archetype definition, which is then able to pass it as a reference to the `inc` procedure, which modifies the parameter in a way that is visible after the procedure returns.
-
-#### Interleaving
-
-Interleaving allows the developer to specify an action that is to be non-deterministically performed on each step of an archetype. For example, fail-stop fail semantics could be model-checked using interleavings as:
-
-```tla
-process (MainCoordinator \in COORDINATORS) == instance Coordinator(connection)
-    interleaving { goto l1 };
-```
-
-The semantics of the process instantiation above is that, on each step of `Coordinator`, the algorithm may non-deterministically perform the `goto l1` statement passed to `interleaving`. In other words, the `interleaving` constructs allow the modeling of fail-stop scenarios (where `l1` is the first label in `Coordinator`), where processes may be restarted at arbitrary points in time.
-
-The only type of statement supported on interleavings is PlusCal's `goto`.
