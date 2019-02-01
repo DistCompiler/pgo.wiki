@@ -57,14 +57,39 @@ In this section, we'll go over how to verify a load balancer. We'll get PGo's ex
    ![What is the model?](https://user-images.githubusercontent.com/705015/52151232-3a960100-2627-11e9-8348-0ac3720e77cd.png)
 7) Scroll down and expand out Invariants and Properties on the lower left side.
    ![What to check?](https://user-images.githubusercontent.com/705015/52151300-7af57f00-2627-11e9-8c28-3c532cf8b4ec.png)
-8) In Invariants, click Add, type in BuffersOk, and click Finish.
+8) In Invariants, click Add, type in BuffersOk, and click Finish. BuffersOK (found on [line 336](https://github.com/UBC-NSS/pgo/blob/master/examples/mpcal/load_balancer.tla#L336)) states that the buffer must not underflow nor overflow.
    ![Invariants](https://user-images.githubusercontent.com/705015/52151371-ba23d000-2627-11e9-96d6-c1c6b76548c1.png)
-9) In Properties, click Add, type in ClientsOk, and click Finish.
+9) In Properties, click Add, type in ClientsOk, and click Finish. ClientsOK (found on [line 343](https://github.com/UBC-NSS/pgo/blob/master/examples/mpcal/load_balancer.tla#L343)) states that the client requesting a web page eventually receives that web page.
    ![Properties](https://user-images.githubusercontent.com/705015/52151407-e2133380-2627-11e9-9316-33fbafd5731e.png)
    What to check? should now look like the following.
    ![What to check?](https://user-images.githubusercontent.com/705015/52151466-0cfd8780-2628-11e9-8904-c4cabfee8bf8.png)
 10) Click Run TLC on the model. (the green circle with a white triangle that looks like a play button)
     ![Run TLC on the model.](https://user-images.githubusercontent.com/705015/52151964-9e212e00-2629-11e9-88e4-17a0d2211dd9.png)
-# What Modular PlusCal is
 
+Below is an example output.
+![Results](https://user-images.githubusercontent.com/705015/52152106-14259500-262a-11e9-8290-2dde51a9c9f8.png)
+
+The output shows that TLC ran for 6 seconds in breath-first search mode. It found 3033 states, out of which 1274 states are distinct (visited states are not rechecked). The specification satisfies the invariant `BuffersOk` and property `ClientsOk` so TLC output `No errors`.
+
+# Example invariant violation
+In this section, we'll modify the example load balancer to see an example violation of desired invariant BuffersOk.
+
+1) Open the load balancer specification in the TLA+ toolbox.
+2) Comment out [line 79](https://github.com/UBC-NSS/pgo/blob/master/examples/mpcal/load_balancer.tla#L79), which instructs the client to wait until the buffer is not full before sending a message. Press `Ctrl-s` to save.
+   ![Comment](https://user-images.githubusercontent.com/705015/52153114-9bc0d300-262d-11e9-90ac-4ad6f727d3f7.png)
+3) Recompile the file using PGo.
+   ![Running PGo](https://user-images.githubusercontent.com/705015/52150702-a6776a00-2625-11e9-9ce5-b7f23bd4f6f9.png)
+4) Reload the file when asked to do so in the toolbox.
+   ![reload](https://user-images.githubusercontent.com/705015/52153289-4cc76d80-262e-11e9-82af-5bc8a90aa59b.png)
+5) Press `Ctrl-t` to recompile to TLA+.
+6) Open the created model and run it.
+   ![Run TLC on the model.](https://user-images.githubusercontent.com/705015/52151964-9e212e00-2629-11e9-88e4-17a0d2211dd9.png)
+
+TLC shows that invariant BuffersOK is violated.
+![violation](https://user-images.githubusercontent.com/705015/52153400-c1021100-262e-11e9-887f-5d7d69fc8296.png)
+
+The Error-Trace pane shows how BuffersOK is violated. In this case, the client sent two messages to the server, which overflows the network buffer of size one.
+![Error-Trace](https://user-images.githubusercontent.com/705015/52153627-9d8b9600-262f-11e9-843d-8a808378ebaf.png)
+
+# What Modular PlusCal is
 See [Modular PlusCal page](https://github.com/UBC-NSS/pgo/wiki/Modular-PlusCal) for a description of Modular PlusCal.
