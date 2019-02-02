@@ -1,4 +1,4 @@
-This document shows how to use PGo. For a description of Modular PlusCal, see [Modular PlusCal page](https://github.com/UBC-NSS/pgo/wiki/Modular-PlusCal).
+This page shows how to use PGo. For a description of Modular PlusCal, see [Modular PlusCal page](https://github.com/UBC-NSS/pgo/wiki/Modular-PlusCal).
 
 # How to install PGo
 
