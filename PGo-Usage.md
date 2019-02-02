@@ -55,9 +55,12 @@ You can vary the values as you see fit.
 ![What is the model?](https://user-images.githubusercontent.com/705015/52151232-3a960100-2627-11e9-8348-0ac3720e77cd.png)
 #### 7) Scroll down and expand out Invariants and Properties on the lower left side.
 ![What to check?](https://user-images.githubusercontent.com/705015/52151300-7af57f00-2627-11e9-8c28-3c532cf8b4ec.png)
-#### 8) In Invariants, click Add, type in BuffersOk, and click Finish. BuffersOK (found on [line 336](https://github.com/UBC-NSS/pgo/blob/master/examples/mpcal/load_balancer.tla#L336)) states that the buffer must not underflow nor overflow.
+#### 8) In Invariants, click Add, type in BuffersOk, and click Finish.
+BuffersOk (found on [line 336](https://github.com/UBC-NSS/pgo/blob/master/examples/mpcal/load_balancer.tla#L336)) states that the buffer must not underflow nor overflow.
+
 ![Invariants](https://user-images.githubusercontent.com/705015/52151371-ba23d000-2627-11e9-96d6-c1c6b76548c1.png)
-#### 9) In Properties, click Add, type in ClientsOk, and click Finish. ClientsOK (found on [line 343](https://github.com/UBC-NSS/pgo/blob/master/examples/mpcal/load_balancer.tla#L343)) states that the client requesting a web page eventually receives that web page.
+#### 9) In Properties, click Add, type in ClientsOk, and click Finish.
+ClientsOk (found on [line 343](https://github.com/UBC-NSS/pgo/blob/master/examples/mpcal/load_balancer.tla#L343)) states that the client requesting a web page eventually receives that web page.
 ![Properties](https://user-images.githubusercontent.com/705015/52151407-e2133380-2627-11e9-9316-33fbafd5731e.png)
 
 What to check? should now look like the following.
@@ -86,10 +89,10 @@ In this section, we'll modify the example load balancer to see an example violat
 #### 6) Open the created model and run it.
 ![Run TLC on the model.](https://user-images.githubusercontent.com/705015/52151964-9e212e00-2629-11e9-88e4-17a0d2211dd9.png)
 
-TLC shows that invariant BuffersOK is violated.
+TLC shows that invariant BuffersOk is violated.
 
 ![Violation](https://user-images.githubusercontent.com/705015/52153400-c1021100-262e-11e9-887f-5d7d69fc8296.png)
 
-The Error-Trace pane shows how BuffersOK is violated. In this case, the client sent two messages to the server, which overflows the network buffer of size one.
+The Error-Trace pane shows how BuffersOk is violated. In this case, the client sent two messages to the server, which overflows the network buffer of size one.
 
 ![Error-Trace](https://user-images.githubusercontent.com/705015/52153627-9d8b9600-262f-11e9-843d-8a808378ebaf.png)
