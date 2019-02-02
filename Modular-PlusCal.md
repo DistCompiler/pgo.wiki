@@ -1,3 +1,5 @@
+This page describes the current state of our Modular PlusCal specification. For a detailed description of what PGo is, see the [manual](https://github.com/UBC-NSS/pgo/blob/master/manual.pdf).
+
 ### Abstract
 
 This page describes the current state of our Modular PlusCal specification. Modular PlusCal allows the specification writer to more clearly separate abstract and implementation-dependent details, allowing the PGo compiler to generate source code that is easy to change and enables the evolution of specification and implementation to happen at the same time.
