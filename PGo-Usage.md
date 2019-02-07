@@ -15,7 +15,7 @@ Run PGo with the following command, replacing `/path/to/pgo.jar` with the path t
 java -jar /path/to/pgo.jar -m /path/to/spec.tla
 ```
 
-To see supported command line arguments, use the following command, replacing `pgo-v0.1.1.jar` with the path to PGo jar file downloaded earlier.
+To see supported command line arguments, use the following command, replacing `/path/to/pgo.jar` with the path to PGo jar file downloaded earlier.
 
 ```bash
 java -jar /path/to/pgo.jar --help
