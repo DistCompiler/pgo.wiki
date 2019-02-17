@@ -26,7 +26,7 @@ For example specifications, see [PGo's examples](https://github.com/UBC-NSS/pgo/
 # Example verification workflow
 In this section, we'll go over how to verify a load balancer. We'll get PGo's example load balancer specification, compile it to PlusCal using PGo, compile the resulting PlusCal to TLA+ using the TLA+ toolbox, and then verify some invariants and properties of the specification in the toolbox.
 
-#### 1) Download PGo's example [load balancer specification](https://github.com/UBC-NSS/pgo/blob/master/examples/mpcal/load_balancer.tla).
+#### 1) Download PGo's example [load balancer specification](https://github.com/UBC-NSS/pgo/blob/v0.1.4/examples/mpcal/load_balancer.tla).
 #### 2) Compile the specification to PlusCal (output in the same file) using PGo with the following command, replacing the example paths with appropriate paths.
 ```bash
 java -jar /path/to/pgo.jar -m /path/to/load_balancer.tla
