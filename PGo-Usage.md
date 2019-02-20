@@ -56,11 +56,11 @@ You can vary the values as you see fit.
 #### 7) Scroll down and expand out Invariants and Properties on the lower left side.
 ![What to check?](https://user-images.githubusercontent.com/705015/52151300-7af57f00-2627-11e9-8c28-3c532cf8b4ec.png)
 #### 8) In Invariants, click Add, type in BuffersOk, and click Finish.
-BuffersOk (found on [line 336](https://github.com/UBC-NSS/pgo/blob/master/examples/mpcal/load_balancer.tla#L336)) states that the buffer must not underflow nor overflow.
+BuffersOk (found on [line 501](https://github.com/UBC-NSS/pgo/blob/master/examples/mpcal/load_balancer.tla#L501)) states that the buffer must not underflow nor overflow.
 
 ![Invariants](https://user-images.githubusercontent.com/705015/52151371-ba23d000-2627-11e9-96d6-c1c6b76548c1.png)
 #### 9) In Properties, click Add, type in ClientsOk, and click Finish.
-ClientsOk (found on [line 343](https://github.com/UBC-NSS/pgo/blob/master/examples/mpcal/load_balancer.tla#L343)) states that the client requesting a web page eventually receives that web page.
+ClientsOk (found on [line 515](https://github.com/UBC-NSS/pgo/blob/master/examples/mpcal/load_balancer.tla#L515)) states that the client requesting a web page eventually receives that web page.
 ![Properties](https://user-images.githubusercontent.com/705015/52151407-e2133380-2627-11e9-9316-33fbafd5731e.png)
 
 What to check? should now look like the following.
@@ -79,7 +79,7 @@ The output shows that TLC ran for 6 seconds in breath-first search mode. It foun
 In this section, we'll modify the example load balancer to see an example violation of desired invariant BuffersOk.
 
 #### 1) Open the load balancer specification in the TLA+ toolbox.
-#### 2) Comment out [line 79](https://github.com/UBC-NSS/pgo/blob/master/examples/mpcal/load_balancer.tla#L79), which instructs the client to wait until the buffer is not full before sending a message. Press `Ctrl-s` to save.
+#### 2) Comment out [line 234](https://github.com/UBC-NSS/pgo/blob/master/examples/mpcal/load_balancer.tla#L234), which instructs the client to wait until the buffer is not full before sending a message. Press `Ctrl-s` to save.
 ![Comment](https://user-images.githubusercontent.com/705015/52153114-9bc0d300-262d-11e9-90ac-4ad6f727d3f7.png)
 #### 3) Recompile the file using PGo.
 ![Running PGo](https://user-images.githubusercontent.com/705015/52150702-a6776a00-2625-11e9-9ce5-b7f23bd4f6f9.png)
