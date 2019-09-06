@@ -1,3 +1,5 @@
+This page details a demo of PGo from [TLA+ conf 2019](http://conf.tlapl.us/home/). The slides corresponding to this demo are [here](https://docs.google.com/presentation/d/1u2IBW3TfxyPyuUMGVuzLZllpYFqJfFEzcdA1yV3CRKc/edit?usp=sharing).
+
 This demo showcases `load_balancer.tla`, a basic round-robin load balancer that can be found in `examples/mpcal/` in the PGo repository. A setup similar to this demo is part of our automated integration tests.
 
 We verify correctness by translating the load balancer MPCal model to PlusCal, then model-checking a simple property: every client request must receive a response.
