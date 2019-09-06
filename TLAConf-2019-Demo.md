@@ -159,7 +159,7 @@ $ wc -l ~/go/src/load_balancer/load_balancer.tla
 ```
 
 ```
-vim ~/go/src/load_balancer/load_balancer.tla
+vim ~/go/src/load_balancer/load_balancer.go
 ```
 
 Aside from some boilerplate, the library contains functions representing each archetype defined in the Modular PlusCal. Looking at the function bodies, you can see Go code matching the general shape of a `while(TRUE)` and some labels matching those from the MPCal.
